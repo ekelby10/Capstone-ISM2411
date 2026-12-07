@@ -90,7 +90,7 @@ os.makedirs("charts", exist_ok=True)
 sns.set_theme(style="whitegrid")
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
-# Software drove the highest positive-invoice spend at $5,951,716.12, which was not consistent across all departments.
+# Which expense category drove the highest total spend, and was that consistent across all departments?
 cat_spend = (
     invoices_pos.groupby("expense_category")["amount"]
     .sum()
@@ -124,7 +124,7 @@ plt.close()
 # Finding: Software drove the highest positive-invoice spend at $5,951,716.12, which was not consistent across all departments.
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
-# The positive invoice spend averaged $1,652,683.41 per month and spiked at year-end and start of year, while dipping lowest in July and May.
+# Is there a seasonal pattern in accounts payable spending? Which months are strongest, and by how much above the monthly average?
 monthly_spend = invoices_pos.groupby("month")["amount"].sum().reindex(range(1, 13), fill_value=0)
 monthly_avg = monthly_spend.mean()
 monthly_diff_pct = ((monthly_spend - monthly_avg) / monthly_avg) * 100
@@ -148,7 +148,7 @@ plt.close()
 # Finding: The positive invoice spend averaged $1,652,683.41 per month and spiked at year-end and start of year, while dipping lowest in July and May.
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
-# Late payment rates were highest on Net 15 positive invoices at 51.8% across 1,491 invoices, whereas Net 30 was 27.7% over 2,253 invoices, and Net 60 was 25.0% over 993 invoices.
+# How do payment terms (Net 15, Net 30, Net 60) differ in invoice volume and late-payment behavior?
 terms_summary = (
     invoices_pos.groupby("payment_terms")
     .agg(
@@ -180,7 +180,7 @@ plt.close()
 # Finding: Late payment rates were highest on Net 15 positive invoices at 51.8% across 1,491 invoices, whereas Net 30 was 27.7% over 2,253 invoices, and Net 60 was 25.0% over 993 invoices.
 
 # ── 8. BUSINESS QUESTION 4 ────────────────────────────────────
-# Equipment had the largest negative-invoice total at -$92,486.47 over 591 total rows.
+# Are there expense categories with a disproportionately high share of credit memos/adjustments (negative amount rows)?
 credit_by_cat = (
     df.groupby("expense_category")
     .agg(
