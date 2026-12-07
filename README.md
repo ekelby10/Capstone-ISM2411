@@ -1,6 +1,6 @@
 # ISM2411 Capstone — Accounts Payable Ledger Analysis
 
-[![Capstone Walkthrough](https://youtu.be/roe71pw8yQw)
+(https://youtu.be/roe71pw8yQw)
 
 ## How to Run
 1. Activate your `.venv` environment with `pandas`, `matplotlib`, and `seaborn` installed.
